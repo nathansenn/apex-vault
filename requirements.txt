@@ -1,0 +1,10 @@
+-c constraints.txt
+# Python 3.12. The wire format is pinned to SEAL 4.4.
+seal-python==4.4.0
+numpy==2.3.5
+cryptography==50.0.0
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn==0.52.1
+python-multipart==0.0.32
+httpx==0.28.1

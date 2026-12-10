@@ -1,0 +1,7 @@
+-c constraints.txt
+# Only the remote storage/evaluation process. No browser or key-management dependencies.
+seal-python==4.4.0
+numpy==2.3.5
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn==0.52.1

@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!constraints.txt
+!requirements-cloud.txt
+!vault/
+vault/**
+!vault/__init__.py
+!vault/cloud.py
+!vault/he.py
+!vault/server.py

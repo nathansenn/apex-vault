@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>APEX Vault</title>
+  <link rel="icon" href="data:,">
+  <link href="./styles.css" rel="stylesheet">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
+    <defs>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <path fill="currentColor" d="M18 1 1 31h7.1L18 13.2 28 31h7zM18 19.5l-6.3 11.4h12.6z"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><path d="M14.4 14.5A6 6 0 1 0 9.5 9.6l-7 7V21H7v-3h3v-2.5h3.4z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-hide" viewBox="0 0 24 24"><path d="M2 2l20 20M9.5 5.3C17.6 3.3 22 12 22 12a15 15 0 0 1-2.1 3.1M6 7a17 17 0 0 0-4 5s4.8 9.7 14.5 5.9m-6.8-8a3.1 3.1 0 0 0 4.4 4.4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 2.5h7l6 6v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zm7 0v6h6M9 13h6m-6 4h4"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 6-6 3 3 3.5-4 4.5 5"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M8 18.5 3 22V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9.5a3 3 0 0 1-3 3zM8 9h8m-8 4h5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3m-8 0V3M7 8l5-5 5 5"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M10 3h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4v-7M2 10h12M10 6l4 4-4 4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1.2 13.5a2 2 0 0 0 2 1.5h7.6a2 2 0 0 0 2-1.5L19 6m-9 4 .4 7m3.6-7-.4 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3.5V11c0 5-4 9-9 11-5-2-9-6-9-11V5.5C6 5 9 4 12 2Z"/><path d="m8.6 11.5 2.5 2.5 4.6-5"/></symbol>
+      <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6m10-4a8.3 8.3 0 0 0-15-3m-1 7a8.3 8.3 0 0 0 15 3"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><strong>APEX</strong><span>Vault</span></div>
+    <div class="session">
+      <span class="local"><span id="storage-mode">Local client</span><bdi id="storage-origin" hidden></bdi></span>
+      <button id="lock" class="subtle" title="Locks automatically after 15 minutes of inactivity" hidden><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Lock vault</button>
+    </div>
+  </header>
+  <noscript>Enable JavaScript to use the local vault client.</noscript>
+  <section id="connecting" role="status">
+    <p>Connecting to the local client…</p>
+    <button id="retry" hidden>Retry connection</button>
+  </section>
+  <main id="gateway" hidden>
+    <section class="intro">
+      <form id="pairing" method="post" autocomplete="off" hidden>
+        <div class="overline">Cloud setup</div>
+        <h1>Connect your storage</h1>
+        <p>Choose your private connection file or enter the details manually. Check the server address before connecting.</p>
+        <button id="choose-connection" class="choice" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Choose connection file
+        </button>
+        <input id="connection-file" type="file" accept=".connection,.json,application/json" hidden>
+        <label for="server">Storage server</label>
+        <input id="server" required type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://vault.example.com">
+        <label for="cloud-token">Connection secret</label>
+        <input id="cloud-token" required type="password" autocomplete="off" spellcheck="false" placeholder="64 hexadecimal characters">
+        <p id="pairing-destination" aria-live="polite" hidden>Connect to <bdi id="pairing-origin"></bdi></p>
+        <p id="pairing-error" role="alert" class="error"></p>
+        <button id="connect" type="button" class="primary full">Connect<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <details>
+          <summary>Where do I get these details?</summary>
+          <p>Follow the cloud setup steps in the README to create a private connection file. If someone else manages your server, request the file directly from them. Keep the file and secret private.</p>
+        </details>
+      </form>
+      <form id="credentials" method="post">
+        <div class="overline" id="mode">First use</div>
+        <h1 id="welcome">Create your vault</h1>
+        <p id="subtitle">Your device encrypts your files and chats before sending them to storage.</p>
+        <label for="pass">Passphrase</label>
+        <div class="field">
+          <input id="pass" required type="password" autocomplete="new-password" placeholder="At least 14 characters" aria-describedby="credentials-error">
+          <button type="button" id="show-pass" class="plain" aria-label="Show passphrase" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+        <div id="confirm-wrap">
+          <label for="confirm">Confirm passphrase</label>
+          <input id="confirm" required type="password" autocomplete="new-password" placeholder="Repeat your passphrase" aria-describedby="credentials-error">
+        </div>
+        <p id="credentials-error" class="error" role="alert"></p>
+        <button class="primary full"><span id="enter">Create vault</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p id="caution" class="caution"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>Keep your passphrase safe and back up your key after setup. You need both to recover your vault.</span></p>
+      </form>
+    </section>
+    <aside class="visual">
+      <svg class="stack" viewBox="0 0 500 370" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="top" x1=".15" x2=".8" y2="1"><stop stop-color="#2a5955"/><stop offset=".6" stop-color="#12302f"/><stop offset="1" stop-color="#183c39"/></linearGradient>
+          <linearGradient id="edge"><stop stop-color="#8ce8cf"/><stop offset=".28" stop-color="#24594e"/><stop offset=".5" stop-color="#80e3c6"/><stop offset=".75" stop-color="#418e80"/><stop offset="1" stop-color="#adecd6"/></linearGradient>
+          <linearGradient id="lower"><stop stop-color="#112829"/><stop offset=".5" stop-color="#2d514f"/><stop offset=".51" stop-color="#0b2423"/><stop offset="1" stop-color="#183937"/></linearGradient>
+          <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" stroke="#549485" stroke-width=".7" opacity=".36"/></pattern>
+          <path id="tile" d="M236 34Q250 27 264 34L400 102 Q414 109 400 116L264 184Q250 191 236 184L100 116Q86 109 100 102Z"/>
+          <g id="plate">
+            <path d="M93 109v12q0 4 7 8l136 68q14 7 28 0l136-68q7-4 7-8v-12" fill="url(#lower)" stroke="url(#edge)"/>
+            <use href="#tile" fill="url(#top)" stroke="url(#edge)" stroke-width="1.25"/>
+            <use href="#tile" fill="url(#grid)"/>
+            <use href="#tile" transform="translate(25 11) scale(.9)" stroke="#98efdb" stroke-opacity=".28"/>
+            <path d="m360 143 7-3.5m5-2.5 7-3.5m5-2.5 7-3.5" stroke="#a2ffe9" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <g stroke="#4a8c80" stroke-width=".9" opacity=".55">
+          <path d="m16 70 463 231M14 300 481 66M123 14l327 164M378 14 49 178M125 356l330-165M371 356 46 193" stroke-dasharray="3 5"/>
+          <path d="M28 197h36l45-22M428 98h-33l-38 19M107 204l-35 17H36m308 8 68 34h45M98 80 45 54H26m382 156 24-12h45"/>
+          <g fill="#83ddc3"><circle cx="28" cy="197" r="2"/><circle cx="428" cy="98" r="2"/><circle cx="36" cy="221" r="2"/><circle cx="457" cy="263" r="2"/><circle cx="26" cy="54" r="2"/><circle cx="477" cy="198" r="2"/></g>
+        </g>
+        <use href="#plate" y="133"/>
+        <use href="#plate" y="109"/>
+        <use href="#plate" y="85"/>
+        <use href="#plate" y="61"/>
+        <path d="M93 109v61m314-61v61M250 192v59" stroke="#86e7ce" stroke-dasharray="3 5" opacity=".7"/>
+        <use href="#plate"/>
+        <g transform="matrix(1 .5 -1 .5 250 109)" fill="#a7f4da">
+          <path d="M-14-22a26 26 0 1 1 46 19A26 26 0 0 1 0 5l-11 11v10h-11v11h-21V22Zm25-7a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z" fill-rule="evenodd"/>
+        </g>
+      </svg>
+      <div><h2>Search while encrypted</h2><p>Homomorphic encryption lets the server compare encrypted search terms with encrypted indexes. Your device reads the results.</p></div>
+    </aside>
+  </main>
+  <main id="vault" hidden>
+    <aside class="sidebar">
+      <div class="overline">Library</div>
+      <nav aria-label="Filter by type">
+        <button class="filter" data-kind="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-all"/></svg>All items<span></span></button>
+        <button class="filter" data-kind="file" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Files<span></span></button>
+        <button class="filter" data-kind="chat" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Chats<span></span></button>
+      </nav>
+      <div class="key-block">
+        <button id="backup" class="subtle"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Back up key</button>
+        <p>Keep the encrypted key and passphrase in separate safe places.</p><p class="idle">Locks after 15 minutes of inactivity.</p>
+      </div>
+    </aside>
+    <section class="workspace">
+      <div class="page-title">
+        <h1 id="view-label">All items</h1>
+        <div class="actions">
+          <button id="new-chat"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Save chat</button>
+          <button id="upload"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Add files</button>
+          <button id="import-chats" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg>Import chats</button>
+          <input id="files" type="file" hidden multiple>
+        </div>
+      </div>
+      <form id="find" method="post" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="query" placeholder="Search your vault" aria-label="Search encrypted files and chats" aria-describedby="search-hint" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="clear" class="plain" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button class="search-button">Search</button>
+      </form>
+      <div class="summary">
+        <span id="search-hint">Match all words · Up to 8 distinct words</span>
+        <button type="button" id="refresh" class="plain" title="Refresh" aria-label="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-reload"/></svg></button>
+      </div>
+      <div id="search-meta" hidden><span id="matches" aria-live="polite"></span><button id="dismiss-search" class="subtle">Clear results</button></div>
+      <div id="banner" class="notice" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>Save a copy of your encrypted key for recovery.</span>
+        <button id="backup-now" class="subtle">Back up key</button>
+      </div>
+      <p id="problem" role="alert" class="error"></p>
+      <div id="content" hidden>
+        <table>
+          <thead><tr><th>Name</th><th class="scope">Indexed</th><th class="date">Saved</th><th class="bytes">Size</th><th class="tools"><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" hidden>
+        <svg viewBox="0 0 100 85" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M10 24a5 5 0 0 1 5-5h22l10 9h38a5 5 0 0 1 5 5v36H10z" fill="#173932"/>
+          <path d="m26 46 2-35 39 2 9 10-1 26" fill="#11211e"/>
+          <path d="m38 24 20 1m-20 7 24 1" opacity=".6"/>
+          <path d="M5 44q-.6-5 5-5h80q5 0 5 5l-5 26q-.5 4-5 4H15q-4.5 0-5-4z" fill="#1d473e"/>
+          <path d="M46 54v-2a4 4 0 0 1 8 0v2"/><rect x="43" y="54" width="14" height="10" rx="2"/>
+        </svg>
+        <h2 id="empty-title">Your vault is empty</h2><p id="empty-body"></p>
+      </div>
+    </section>
+  </main>
+  <dialog id="importer" aria-labelledby="import-title">
+    <div class="dialog-head">
+      <h2 id="import-title">Import chats</h2>
+      <button class="plain close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <fieldset id="import-fields">
+      <div id="import-intro">
+        <p>Choose a ChatGPT export ZIP, <strong>conversations.json</strong>, or a transcript in TXT or Markdown. Review your selection on this device before uploading.</p>
+        <button id="choose-import" class="choice" autofocus><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Choose chat export</button>
+        <p class="limits">ChatGPT imports include visible user and assistant text from the active branch. Attachments stay in the export.</p>
+        <p class="limits">Up to 64 MiB per export, 16 MiB per chat and 10,000 chats per preview. The combined JSON in a ZIP must fit within 64 MiB.</p>
+      </div>
+      <input id="import-file" type="file" accept=".zip,.json,.txt,.md" hidden>
+      <section id="preview" aria-label="Local preview" hidden>
+        <div class="preview-file">
+          <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+          <bdi id="import-name"></bdi><button class="subtle" id="change-import">Change file</button>
+        </div>
+        <div id="import-tools">
+          <input id="filter-chats" type="search" placeholder="Filter by title" aria-label="Filter chats by title" autocomplete="off" spellcheck="false">
+          <button id="select-all" class="subtle">Select all</button>
+          <button id="select-none" class="subtle">Select none</button>
+        </div>
+        <div id="import-list" role="group" aria-label="Chats to import"></div>
+        <div id="pages" hidden>
+          <button class="plain" id="previous" aria-label="Previous chats"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <span id="page-num"></span>
+          <button class="plain" id="next" aria-label="Next chats"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div id="budget" aria-live="polite">
+          <strong id="selection-count"></strong>
+          <span id="block-count"></span>
+        </div>
+        <progress id="block-usage" aria-label="Selected share of available index blocks" value="0" max="1"></progress>
+        <p id="budget-hint" class="limits"></p>
+        <p id="confirm-upload">Upload the selected chats to <bdi id="import-destination"></bdi> as new items. Importing the same chat twice creates a copy.</p>
+      </section>
+    </fieldset>
+    <p class="error" role="alert"></p>
+    <div class="foot">
+      <button id="import-lock" class="plain" aria-label="Lock vault" title="Lock vault"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></button>
+      <button class="close">Cancel</button>
+      <button id="import-commit" class="primary" disabled hidden><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Encrypt &amp; upload</button>
+    </div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="chat-form" method="post">
+      <div class="dialog-head"><h2 id="editor-title">Save a chat</h2><button type="button" class="plain close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <label for="chat-title">Title</label><input id="chat-title" autocomplete="off" spellcheck="false" required placeholder="Conversation title">
+      <label for="body">Transcript</label><textarea rows="10" id="body" required placeholder="Paste the conversation here" autocomplete="off" spellcheck="false"></textarea>
+      <p class="error" role="alert"></p>
+      <div class="foot"><button type="button" class="close">Cancel</button><button class="primary"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Encrypt and save</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title" dir="auto"></h2><button class="plain close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p id="metadata"></p>
+    <pre id="transcript" dir="auto" tabindex="0" hidden></pre>
+    <p class="error" role="alert"></p>
+    <div class="foot"><button id="take" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download</button></div>
+  </dialog>
+  <dialog id="remove" aria-labelledby="delete-title">
+    <div class="dialog-head"><h2 id="delete-title">Delete item?</h2><button class="plain close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p>This removes <bdi id="target"></bdi> and its search index from the vault. You can’t undo this action.</p>
+    <p class="error" role="alert"></p>
+    <div class="foot"><button class="close" autofocus>Cancel</button><button id="delete" class="danger">Delete</button></div>
+  </dialog>
+  <div id="drop" hidden>Drop files to encrypt</div>
+  <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
