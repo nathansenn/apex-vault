@@ -8,15 +8,17 @@ The public repository contains the software. The private Railway project stores 
 
 ## Open your local portal
 
-With a configured cloud and your private connection file, you need Python 3.12 and a supported SEAL-Python wheel. Run the following in the extracted repository on Linux or macOS.
+If you have a working private connection file, install Python 3.12 with a supported SEAL-Python wheel. On Linux or macOS, clone this repository once and open the portal. To host your own instance, first follow [Deploy an independent instance](#deploy-an-independent-instance).
 
 ```sh
+git clone https://github.com/nathansenn/apex-vault.git
+cd apex-vault
 sh portal.sh
 ```
 
-On Windows use `portal.cmd` with the Python launcher installed. Linux x86-64 and Chromium were tested. The launcher installs binary dependencies into a project-local virtual environment. A Python process listens on 127.0.0.1 and opens a private browser link. For manual browser launch use `sh portal.sh --no-browser`. Keep the printed link private. Stop the portal with Ctrl+C.
+For later launches, or if you downloaded the source ZIP, run `sh portal.sh` from the project folder. On Windows use `portal.cmd` with the Python launcher installed. Linux x86-64 and Chromium were tested. The launcher installs binary dependencies into a project-local virtual environment. A Python process listens on 127.0.0.1 and opens a private browser link. For manual browser launch use `sh portal.sh --no-browser`. Keep the printed link private. Stop the portal with Ctrl+C.
 
-1. Choose **Choose connection file**. Check that the displayed HTTPS address matches your Railway domain, then click **Connect**. Pairing checks access to an empty vault. Do this only on first setup.
+1. Click **Choose connection file**. Check that the displayed HTTPS address matches your Railway domain, then click **Connect**. Pairing checks access to an empty vault. Do this only on first setup.
 2. Create a long, unique passphrase of 14–512 characters. Click **Back up key** and store that backup separately from your passphrase. Keep your connection file private. Anyone with its token can delete the stored ciphertext.
 3. Click **Import chats**. Choose a ChatGPT export ZIP, a conversation JSON file, or a UTF-8 TXT or Markdown transcript. Filter and select the chats to save. Confirm the destination and index budget. Click **Encrypt & upload**.
 4. Search for one or more words. Open a result to read the decrypted chat. Use **Add files** for ordinary documents, or **Save chat** to paste text.
@@ -153,6 +155,10 @@ Local mode is convenient for evaluation. Both processes run under your OS accoun
 5. Run **backup-server** on the storage machine with its actual `--directory`. Keep a single authoritative database. Starting separate copies of the same vault can produce conflicting histories.
 
 Only the storage API belongs on the remote host. The local application sees plaintext, so do not host it with the remote service. A bearer credential authorizes reading ciphertext, adding records and deleting them. Remote mode requires a trusted endpoint and a protected channel. Remote proxy configuration and hostile service behavior have not been validated in this release.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the test and privacy checks. Use synthetic exports in bug reports.
 
 ## Verification and performance
 
